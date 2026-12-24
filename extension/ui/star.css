@@ -1,0 +1,211 @@
+/* 弹窗样式：蓝底白字的门牌。网页里的按钮在 content/bubble-css.js，蓝色两处要一致。 */
+:root {
+  --plate: #0a4bb3;
+  --on-plate: #ffffff;
+  --on-plate-soft: #cfdef8;
+  --paper: #ffffff;
+  --ink: #14233f;
+  --soft: #55637d;
+  --line: #dce3ee;
+  --edge: #8794ab;
+  --accent: #0a4bb3;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101a2c;
+    --ink: #eef3fc;
+    --soft: #a9b6cd;
+    --line: #26344f;
+    --edge: #71809b;
+    --accent: #8fb6ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.st-popup {
+  width: 360px;
+  /* 内容是读到设置后才填的，先占好高度，弹窗不会跳 */
+  min-height: 566px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 13px/1.5 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 门牌：名字、总开关、效果 */
+.st-plate {
+  padding: 14px 18px 13px;
+  background: var(--plate);
+  color: var(--on-plate);
+}
+
+.st-plate :focus-visible {
+  outline-color: var(--on-plate);
+}
+
+.st-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.st-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0.08em;
+}
+
+.st-sample {
+  min-height: 124px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 19px;
+  line-height: 31px;
+}
+
+/* 改过的字反过来：白底蓝字 */
+.st-sample mark {
+  margin: 0 1px;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--on-plate);
+  color: var(--plate);
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.st-source,
+.st-note {
+  margin: 8px 0 0;
+  color: var(--on-plate-soft);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.st-note {
+  min-height: 18px;
+  margin-top: 4px;
+  color: var(--on-plate);
+}
+
+/* 开关：文字在左，滑块在右 */
+.st-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-radius: 4px;
+}
+
+.st-switch::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 18px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: radial-gradient(circle at 8px 50%, var(--edge) 5px, transparent 5.5px);
+}
+
+.st-switch[aria-checked="true"]::after {
+  border-color: var(--accent);
+  background: radial-gradient(circle at 22px 50%, var(--paper) 5.5px, var(--accent) 6px);
+}
+
+.st-head .st-switch::after {
+  border-color: var(--on-plate);
+  background: radial-gradient(circle at 8px 50%, var(--on-plate) 5px, transparent 5.5px);
+}
+
+.st-head .st-switch[aria-checked="true"]::after {
+  background: radial-gradient(circle at 22px 50%, var(--plate) 5.5px, var(--on-plate) 6px);
+}
+
+/* 四组写法 */
+.st-group {
+  margin: 0 18px;
+  padding: 8px 0 10px;
+}
+
+.st-group + .st-group {
+  border-top: 1px solid var(--line);
+}
+
+.st-group .st-switch {
+  width: 100%;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.st-group .st-switch[aria-checked="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.st-rules {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 5px;
+}
+
+/* 一种写法：选中就是一块小门牌 */
+.st-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  color: var(--soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.st-rule:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.st-rule[aria-pressed="true"] {
+  border-color: var(--plate);
+  background: var(--plate);
+  color: var(--on-plate);
+}
+
+.st-rule[aria-pressed="true"] .st-rule-name {
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .st-rule[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+}

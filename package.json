@@ -1,0 +1,18 @@
+{
+  "name": "star-text",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把文字改写成人能读懂、关键词程序匹配不到的样子",
+  "scripts": {
+    "dict": "node tools/build-dict.mjs",
+    "test": "node tools/check-dict.mjs && node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e/run.mjs",
+    "pack": "node tools/pack.mjs",
+    "store-images": "node tools/make-store-images.mjs"
+  },
+  "devDependencies": {
+    "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.5",
+    "playwright": "^1.66.1"
+  }
+}
