@@ -36,7 +36,7 @@ export function check(sources, dict) {
       if (!Array.isArray(data)) { bad('应是字符串数组'); continue }
       const seen = new Set()
       for (const word of data) {
-        if (typeof word !== 'string' || [...word].length < 2 || ![...word].every(c => HAN.test(c))) bad(`重点词“${word}”应是两个以上的汉字`)
+        if (typeof word !== 'string' || [...word].length < 2 || !/^\p{Script=Han}+[A-Za-z]?$/u.test(word)) bad(`重点词“${word}”应是两个以上的汉字，或汉字加一个字母`)
         else if (seen.has(word)) bad(`重点词“${word}”重复`)
         seen.add(word)
       }

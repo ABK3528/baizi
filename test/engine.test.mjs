@@ -399,3 +399,24 @@ accept('表情和英文不扎堆', () => {
   }
   assert.ok(near / all < 0.03, `挨着的占 ${(near / all * 100).toFixed(1)}%`)
 })
+
+test('验收：骂人话用默认写法一定会改，正常句子不会被当成骂人', () => {
+  vm.runInThisContext(read('../extension/engine/dict.js'))
+  const swear = Object.keys(JSON.parse(read('../src/dict/swear.json')).homophone).filter(w => StarTextDict.priority.includes(w))
+  assert.ok(swear.length > 50)
+  for (const w of swear) for (const text of [w, `你这个${w}，真是的`, `真是${w}啊`]) for (const seed of seeds(20)) {
+    const out = StarText.transform(text, { rules: MIX, seed }).text
+    assert.ok(!StarText.normalize(out).includes(w), `${text} → ${out}`)
+  }
+  for (const [text, bad] of [
+    ['我操作了一遍', /[窝握]草|🌿|OMG/], ['我操场上跑步', /[窝握]草|🌿|OMG/], ['我草草看了一眼', /窝曹|握糙/],
+    ['去你妈妈家吃饭', /尼玛|泥马|🐴/], ['你妈的手艺真好', /尼玛|泥马|🐴/], ['废物利用做手工', /loser/],
+    ['我妈逼我学钢琴', /[麻马]比/], ['我妈蛋炒饭一绝', /麻蛋/], ['我操碎了心', /[窝握]草|🌿|OMG/], ['我操办了婚礼', /[窝握]草|🌿|OMG/],
+    ['把垫子放屁股下面', /fart|💨|放辟|放皮/], ['我家狗屁股受伤了', /苟屁|狗辟|狗庇/], ['用滚开的水泡茶', /getout/], ['牛奶混蛋白粉一起喝', /bastard/],
+    ['生日你妈来吗', /尼玛|泥马|🐴/], ['去你妈的店里买衣服', /尼玛|泥马|🐴/], ['老王八点到公司', /🐢|忘八/], ['周二逼我加班', /二比|贰笔/],
+    ['尼玛县的风景很美', /泥马|尼马|🐴/], ['他是个傻Boy', /沙[比笔]|🖊️/],
+  ]) for (const seed of seeds(50)) {
+    const out = StarText.transform(text, { rules: MIX, seed }).text
+    assert.doesNotMatch(out, bad, `${text} → ${out}`)
+  }
+})

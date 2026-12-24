@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "白字 - 选中文字，一键变谐音和表情",
   "short_name": "白字",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "在网页里选中文字，点一下“转化”，原地改写成人能读懂、关键词程序不容易匹配到的样子。全部在本机完成。",
   "minimum_chrome_version": "127",
   "permissions": ["storage", "scripting"],
