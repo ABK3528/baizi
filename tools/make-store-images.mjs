@@ -54,11 +54,13 @@ await page.screenshot(save('截图2-一键转化'))
 const shot = async scheme => {
   const popup = await ctx.newPage()
   await popup.emulateMedia({ colorScheme: scheme })
-  await popup.setViewportSize({ width: 360, height: 566 })
+  await popup.setViewportSize({ width: 360, height: 592 })
   await popup.goto(`chrome-extension://${id}/popup/popup.html`)
   await popup.locator('.st-group').first().waitFor()
+  await popup.locator('.st-input').fill('周末和朋友去爬山，走了3个小时，腿都酸了。')
+  await popup.locator('.st-input').blur()
   const cdpPage = await ctx.newCDPSession(popup)
-  await cdpPage.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 566, deviceScaleFactor: 3, mobile: false })
+  await cdpPage.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 592, deviceScaleFactor: 3, mobile: false })
   const { data } = await cdpPage.send('Page.captureScreenshot', { format: 'png' })
   await popup.close()
   return data
@@ -69,7 +71,7 @@ await page.click('h1')
 await page.evaluate(src => {
   const img = new Image()
   img.src = `data:image/png;base64,${src}`
-  img.style = 'position:fixed;top:12px;right:24px;width:486px;border-radius:10px;box-shadow:0 0 0 1px #0002,0 10px 36px #0005'
+  img.style = 'position:fixed;top:12px;right:24px;width:470px;border-radius:10px;box-shadow:0 0 0 1px #0002,0 10px 36px #0005'
   document.body.append(img)
   return img.decode()
 }, popupImage)
