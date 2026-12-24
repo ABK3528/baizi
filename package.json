@@ -2,6 +2,7 @@
   "name": "star-text",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "把文字改写成人能读懂、关键词程序匹配不到的样子",
   "scripts": {
     "dict": "node tools/build-dict.mjs",

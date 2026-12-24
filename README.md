@@ -83,4 +83,8 @@ npm run dict       # 改了 src/dict 后重新生成词库
 npm run pack       # 打包到 store/
 ```
 
-词库用到了 OpenCC、opencc-js 和 pinyin-pro，许可见 [LICENSES.txt](extension/LICENSES.txt)。
+## 许可
+
+白字的源码用 [MIT 许可](LICENSE)，可以自由使用、修改和再发布，保留版权声明即可。
+
+词库用到了 OpenCC、opencc-js 和 pinyin-pro，它们各自的许可见 [LICENSES.txt](extension/LICENSES.txt)，再发布时要一起保留。
